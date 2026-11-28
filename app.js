@@ -920,7 +920,14 @@ $("loginForm").addEventListener("submit",async e=>{
   const btn=$("loginForm").querySelector("button");btn.disabled=true;
   const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}});
   btn.disabled=false;
-  if(error){toast("No se pudo enviar el enlace. Revisa el email o espera un poco.");return;}
+  if(error){
+    const m=String(error.message||""),st=error.status||0;
+    toast(st===429||/rate limit|seconds/i.test(m)?"Ya se ha enviado un enlace hace poco. Espera unos minutos y vuelve a pedirlo."
+      :/fetch|network|load failed/i.test(m)?"No se puede conectar con la base de datos ahora mismo. Inténtalo más tarde."
+      :/invalid|not authorized|address/i.test(m)?"Ese email no se puede usar. Revisa que esté bien escrito."
+      :"No se pudo enviar el enlace ("+m.slice(0,80)+").",6000);
+    return;
+  }
   $("accText").textContent="Te hemos enviado un enlace a "+email+". Ábrelo en este mismo dispositivo para entrar.";
 });
 $("nickForm").addEventListener("submit",async e=>{
