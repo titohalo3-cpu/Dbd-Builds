@@ -85,7 +85,8 @@ function customPerks(){
 function perkIcon(s,cls){
   const w=el("span","pic"+(cls?" "+cls:""));const t=perkType(s);if(t)w.classList.add(t);
   const src=s?perkIconSrc(s):null;
-  if(src){const im=document.createElement("img");im.alt="";im.src=src;w.appendChild(im);w.classList.add("has-img");}
+  // Iconos de perk: carga diferida y tamaño reservado (la lista de perks tiene cientos)
+  if(src){const im=document.createElement("img");im.alt="";im.loading="lazy";im.decoding="async";im.width=im.height=34;im.src=src;w.appendChild(im);w.classList.add("has-img");}
   else{const d=el("span","d");d.appendChild(el("span",null,s?initials(perkLabel(s)):""));w.appendChild(d);}
   return w;
 }
@@ -312,7 +313,7 @@ function buildCard(b,o){
     if(p)cell.title=perkLabel(p)+(f?" · "+(f.owner||"General"):"");
     const gem=el("div","gem"+(p?"":" vacant")+(t?" "+t:""));gem.setAttribute("aria-hidden","true");
     const src=p?perkIconSrc(p):null;
-    if(src){const im=document.createElement("img");im.alt="";im.src=src;gem.appendChild(im);}else if(p)gem.appendChild(el("span",null,initials(perkLabel(p))));
+    if(src){const im=document.createElement("img");im.alt="";im.loading="lazy";im.decoding="async";im.width=im.height=68;im.src=src;gem.appendChild(im);}else if(p)gem.appendChild(el("span",null,initials(perkLabel(p))));
     cell.append(gem,el("span","pname",p?perkLabel(p):"Vacío"));
     row.appendChild(cell);
   });
